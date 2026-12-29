@@ -1,4 +1,4 @@
-/* v15: GPS check-in, inclusive discovery wording. */
+/* v16: per-activity radius, 60m accuracy limit, 12s request; management 2026-12-29. */
 globalThis.PassportContent = {
   "languages": [
     "en",
@@ -12,9 +12,9 @@ globalThis.PassportContent = {
       "跳至活动"
     ],
     "draft": [
-      "LOCAL REVIEW DRAFT · GPS points need on-site phone testing",
-      "本機審閱草稿 · GPS打卡點待實機現場驗收",
-      "本机审阅草稿 · GPS打卡点待实机现场验收"
+      "LOCAL REVIEW DRAFT · v16 · GPS points need on-site phone testing",
+      "本機審閱草稿 · v16 · GPS打卡點待實機現場驗收",
+      "本机审阅草稿 · v16 · GPS打卡点待实机现场验收"
     ],
     "eyebrow": [
       "SILVERMINE DISCOVERY PASSPORT",
@@ -567,9 +567,9 @@ globalThis.PassportContent = {
       "18站奖励须完成全部活动，包括仅限携带宠物入住客人的宠物游。非宠物住客目前最多可完成17站。"
     ],
     "locationInfo": [
-      "At each checkpoint, complete the activity and allow a fresh location check. Starting radius: 100 m.",
-      "完成活動後，在打卡點附近允許取得即時位置；現行打卡範圍為100米。",
-      "完成活动后，在打卡点附近允许获取实时位置；现行打卡范围为100米。"
+      "Complete the activity, then allow a fresh location check within {r} m of this checkpoint.",
+      "完成活動後，允許核對即時位置；此站打卡範圍為{r}米。",
+      "完成活动后，允许核对实时位置；本站打卡范围为{r}米。"
     ],
     "gpsReady": [
       "Your location is requested only when you press the button below.",
@@ -612,9 +612,9 @@ globalThis.PassportContent = {
       "未能确认有效实时位置，请重试。"
     ],
     "gpsAccuracy": [
-      "Location accuracy is about ±{m} m. Please retry from a permitted open or window-side area. No stamp was added.",
-      "位置精確度約±{m}米，請在獲准開揚位置或窗邊再試；尚未新增印章。",
-      "位置精度约±{m}米，请在允许开阔位置或窗边重试；尚未新增印章。"
+      "Location accuracy is about ±{m} m; check-in needs ±60 m or better. Retry from a permitted open or window-side area. No stamp was added.",
+      "位置精確度約±{m}米，打卡須達±60米或更佳。請在獲准開揚位置或窗邊重試；尚未新增印章。",
+      "位置精度约±{m}米，打卡须达±60米或更佳。请在允许开阔位置或窗边重试；尚未新增印章。"
     ],
     "gpsOutside": [
       "You appear to be {m} m from this checkpoint. Check in within {r} m using a permitted route.",
@@ -723,7 +723,8 @@ globalThis.PassportContent = {
       ],
       "gps": {
         "lat": 22.2685282,
-        "lon": 113.9975393
+        "lon": 113.9975393,
+        "radiusM": 30
       },
       "locationNote": [
         "GPS checkpoint near this activity. Complete the activity before checking in.",
@@ -776,7 +777,8 @@ globalThis.PassportContent = {
       ],
       "gps": {
         "lat": 22.2685282,
-        "lon": 113.9975393
+        "lon": 113.9975393,
+        "radiusM": 30
       },
       "locationNote": [
         "GPS checkpoint near this activity. Complete the activity before checking in.",
@@ -829,7 +831,8 @@ globalThis.PassportContent = {
       ],
       "gps": {
         "lat": 22.2685282,
-        "lon": 113.9975393
+        "lon": 113.9975393,
+        "radiusM": 30
       },
       "locationNote": [
         "GPS checkpoint near this activity. Complete the activity before checking in.",
@@ -878,7 +881,8 @@ globalThis.PassportContent = {
       ],
       "gps": {
         "lat": 22.2683033,
-        "lon": 113.9976251
+        "lon": 113.9976251,
+        "radiusM": 30
       },
       "locationNote": [
         "GPS checkpoint near this activity. Complete the activity before checking in.",
@@ -925,7 +929,8 @@ globalThis.PassportContent = {
       ],
       "gps": {
         "lat": 22.268078,
-        "lon": 113.998226
+        "lon": 113.998226,
+        "radiusM": 30
       },
       "locationNote": [
         "GPS checkpoint near this activity. Complete the activity before checking in.",
@@ -995,7 +1000,8 @@ globalThis.PassportContent = {
       },
       "gps": {
         "lat": 22.2687799,
-        "lon": 113.9977398
+        "lon": 113.9977398,
+        "radiusM": 30
       },
       "locationNote": [
         "GPS checkpoint near this activity. Complete the activity before checking in.",
@@ -1019,7 +1025,7 @@ globalThis.PassportContent = {
         "酒店烧烤区 · 须按正常安排预约及付费"
       ],
       "teaser": [
-        "Did ywe cook something delicious?",
+        "Did you cook something delicious?",
         "你們大家有沒有烤出美味佳餚？",
         "你们大家有没有烤出美味佳肴？"
       ],
@@ -1055,7 +1061,8 @@ globalThis.PassportContent = {
       ],
       "gps": {
         "lat": 22.2679856,
-        "lon": 113.9985123
+        "lon": 113.9985123,
+        "radiusM": 30
       },
       "locationNote": [
         "GPS checkpoint near this activity. Complete the activity before checking in.",
@@ -1143,7 +1150,8 @@ globalThis.PassportContent = {
       ],
       "gps": {
         "lat": 22.2692167,
-        "lon": 113.9980972
+        "lon": 113.9980972,
+        "radiusM": 50
       },
       "locationNote": [
         "GPS checkpoint near this activity. Complete the activity before checking in.",
@@ -1209,7 +1217,8 @@ globalThis.PassportContent = {
       ],
       "gps": {
         "lat": 22.2677076,
-        "lon": 113.9985123
+        "lon": 113.9985123,
+        "radiusM": 30
       },
       "locationNote": [
         "GPS checkpoint near this activity. Complete the activity before checking in.",
@@ -1275,7 +1284,8 @@ globalThis.PassportContent = {
       ],
       "gps": {
         "lat": 22.2679986,
-        "lon": 113.9985408
+        "lon": 113.9985408,
+        "radiusM": 30
       },
       "locationNote": [
         "After your ride, check in near the supplied cycling checkpoint at the hotel.",
@@ -1341,7 +1351,8 @@ globalThis.PassportContent = {
       ],
       "gps": {
         "lat": 22.2688723,
-        "lon": 113.9984405
+        "lon": 113.9984405,
+        "radiusM": 50
       },
       "locationNote": [
         "Complete the pet outing, then check in near the supplied pet checkpoint. Pet-stay eligibility still applies.",
@@ -1408,7 +1419,8 @@ globalThis.PassportContent = {
       ],
       "gps": {
         "lat": 22.2686374,
-        "lon": 113.9973496
+        "lon": 113.9973496,
+        "radiusM": 30
       },
       "locationNote": [
         "GPS checkpoint near this activity. Complete the activity before checking in.",
@@ -1474,7 +1486,8 @@ globalThis.PassportContent = {
       ],
       "gps": {
         "lat": 22.2683387,
-        "lon": 113.9973784
+        "lon": 113.9973784,
+        "radiusM": 30
       },
       "locationNote": [
         "GPS checkpoint near this activity. Complete the activity before checking in.",
@@ -1541,7 +1554,8 @@ globalThis.PassportContent = {
       ],
       "gps": {
         "lat": 22.2681717,
-        "lon": 113.9971427
+        "lon": 113.9971427,
+        "radiusM": 60
       },
       "locationNote": [
         "GPS checkpoint near this activity. Complete the activity before checking in.",
@@ -1609,7 +1623,8 @@ globalThis.PassportContent = {
       ],
       "gps": {
         "lat": 22.267801,
-        "lon": 113.9981153
+        "lon": 113.9981153,
+        "radiusM": 30
       },
       "locationNote": [
         "GPS checkpoint near this activity. Complete the activity before checking in.",
@@ -1674,7 +1689,8 @@ globalThis.PassportContent = {
       ],
       "gps": {
         "lat": 22.2685282,
-        "lon": 113.9975393
+        "lon": 113.9975393,
+        "radiusM": 30
       },
       "locationNote": [
         "GPS checkpoint near this activity. Complete the activity before checking in.",
@@ -1739,7 +1755,8 @@ globalThis.PassportContent = {
       ],
       "gps": {
         "lat": 22.2684231,
-        "lon": 113.9975289
+        "lon": 113.9975289,
+        "radiusM": 30
       },
       "locationNote": [
         "GPS checkpoint near this activity. Complete the activity before checking in.",
@@ -1804,7 +1821,8 @@ globalThis.PassportContent = {
       ],
       "gps": {
         "lat": 22.26841,
-        "lon": 113.9975718
+        "lon": 113.9975718,
+        "radiusM": 30
       },
       "locationNote": [
         "GPS checkpoint near this activity. Complete the activity before checking in.",
@@ -1824,13 +1842,13 @@ globalThis.PassportContent = {
     "venue": "銀鑛捕屋 Silvermine Fun Den"
   },
   "locationPolicy": {
-    "radiusM": 100,
-    "maxAccuracyM": 100,
+    "maxAccuracyM": 60,
     "maxAgeMs": 30000,
-    "timeoutMs": 15000,
-    "reference": "Existing Bird Mural Hunt Online Experience/app.js: 100m radius, 100m maximum accuracy",
+    "timeoutMs": 12000,
+    "reference": "Management instruction 2026-12-29: #08/#11 50m, #14 60m, other fifteen 30m; accuracy <=60m; high accuracy, maximumAge 0, timeout 12000ms",
     "status": "DRAFT_FOR_ON_SITE_PHONE_ACCEPTANCE",
     "continuousTracking": false,
-    "saveVisitorCoordinates": false
+    "saveVisitorCoordinates": false,
+    "radiusSource": "Per activity: mission.gps.radiusM"
   }
 };

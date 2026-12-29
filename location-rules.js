@@ -8,14 +8,15 @@
   }
   function evaluate(id,position,now=Date.now()){
     const C=root.PassportContent,p=C.locationPolicy,m=C.missions.find(v=>v.id===id);
-    if(!m?.gps||!p)return {accepted:false,reason:'missing'};
+    if(!m?.gps||!p||!Number.isFinite(m.gps.radiusM)||m.gps.radiusM<=0)return {accepted:false,reason:'missing'};
+    const radiusM=m.gps.radiusM;
     const c=position?.coords,stamp=position?.timestamp;
     if(!c||!Number.isFinite(c.latitude)||Math.abs(c.latitude)>90||!Number.isFinite(c.longitude)||Math.abs(c.longitude)>180||!Number.isFinite(c.accuracy)||c.accuracy<0||!Number.isFinite(stamp))return {accepted:false,reason:'invalid'};
     if(now-stamp>p.maxAgeMs||stamp-now>5000)return {accepted:false,reason:'stale'};
     if(c.accuracy>p.maxAccuracyM)return {accepted:false,reason:'accuracy',accuracy:c.accuracy};
     const distance=distanceMeters(c.latitude,c.longitude,m.gps.lat,m.gps.lon);
-    if(distance>p.radiusM+0.000001)return {accepted:false,reason:'outside',distance};
-    return {accepted:true,reason:'accepted',distance,accuracy:c.accuracy};
+    if(distance>radiusM+0.000001)return {accepted:false,reason:'outside',distance,radiusM};
+    return {accepted:true,reason:'accepted',distance,accuracy:c.accuracy,radiusM};
   }
   root.PassportLocation=Object.freeze({distanceMeters,evaluate});
 })(globalThis);

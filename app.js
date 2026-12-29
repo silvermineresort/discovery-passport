@@ -69,7 +69,7 @@
     $('#dialog-title').textContent=t(mission.title);$('#dialog-tag').textContent=t(mission.place);$('#dialog-symbol').textContent=mission.symbol;
     $('#dialog-fact').textContent=t(mission.fact);$('#dialog-task').textContent=t(mission.task);
     $('#dialog-badges').replaceChildren(badges(mission));
-    $('#dialog-location-info').textContent=t(mission.locationNote)+' '+text('locationInfo');
+    $('#dialog-location-info').textContent=t(mission.locationNote)+' '+text('locationInfo').replace('{r}',mission.gps.radiusM);
     $('#dialog-map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mission.gps.lat+','+mission.gps.lon);
     $('#dialog-hint').hidden=!mission.hint;$('#dialog-hint').textContent=mission.hint?text('hintLabel')+': '+t(mission.hint):'';
     $('#dialog-participation').hidden=!mission.participationNote;$('#dialog-participation').textContent=mission.participationNote?t(mission.participationNote):'';
@@ -115,8 +115,8 @@
       if(!active())return;
       const result=globalThis.PassportLocation.evaluate(id,position);
       if(!result.accepted){
-        if(result.reason==='accuracy')failure('gpsAccuracy',{m:Math.round(result.accuracy)});
-        else if(result.reason==='outside')failure('gpsOutside',{m:Math.round(result.distance),r:C.locationPolicy.radiusM});
+        if(result.reason==='accuracy')failure('gpsAccuracy',{m:Math.ceil(result.accuracy)});
+        else if(result.reason==='outside')failure('gpsOutside',{m:Math.ceil(result.distance),r:result.radiusM});
         else failure('gpsInvalid');
         return;
       }
@@ -155,7 +155,7 @@
   try{const url=new URL(location.href);url.searchParams.delete('checkpoint');url.searchParams.delete('fresh');window.history.replaceState(null,'',url.href);}catch{}
   if('serviceWorker'in navigator&&location.protocol!=='file:'){
     navigator.serviceWorker.register('sw.js').then(async registration=>{
-      const name='silvermine-discovery-v15-'+encodeURIComponent(registration.scope);
+      const name='silvermine-discovery-v16-'+encodeURIComponent(registration.scope);
       if(await caches.has(name)){const cache=await caches.open(name);cached=Boolean(await cache.match(new URL('index.html',registration.scope)));renderConnection();}
       const worker=registration.installing||registration.waiting;if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='activated'){cached=true;renderConnection();}});
     }).catch(()=>{});
