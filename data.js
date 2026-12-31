@@ -1,4 +1,4 @@
-/* v16: per-activity radius, 60m accuracy limit, 12s request; management 2026-12-29. */
+/* v17: eight management site-tested GPS corrections, 2026-12-31; v16 limits retained. */
 globalThis.PassportContent = {
   "languages": [
     "en",
@@ -12,9 +12,9 @@ globalThis.PassportContent = {
       "跳至活动"
     ],
     "draft": [
-      "LOCAL REVIEW DRAFT · v16 · GPS points need on-site phone testing",
-      "本機審閱草稿 · v16 · GPS打卡點待實機現場驗收",
-      "本机审阅草稿 · v16 · GPS打卡点待实机现场验收"
+      "LOCAL REVIEW DRAFT · v17 · GPS points need on-site phone testing",
+      "本機審閱草稿 · v17 · GPS打卡點待實機現場驗收",
+      "本机审阅草稿 · v17 · GPS打卡点待实机现场验收"
     ],
     "eyebrow": [
       "SILVERMINE DISCOVERY PASSPORT",
@@ -999,8 +999,8 @@ globalThis.PassportContent = {
         "href": "https://www.silvermineresort.com/flock-and-find/"
       },
       "gps": {
-        "lat": 22.2687799,
-        "lon": 113.9977398,
+        "lat": 22.2686389,
+        "lon": 113.9980556,
         "radiusM": 30
       },
       "locationNote": [
@@ -1149,8 +1149,8 @@ globalThis.PassportContent = {
         "海滩自行探索；挖蛤蜊工具可自选购买，工具费另计。"
       ],
       "gps": {
-        "lat": 22.2692167,
-        "lon": 113.9980972,
+        "lat": 22.26775,
+        "lon": 113.9982778,
         "radiusM": 50
       },
       "locationNote": [
@@ -1216,8 +1216,8 @@ globalThis.PassportContent = {
         "fee-applies"
       ],
       "gps": {
-        "lat": 22.2677076,
-        "lon": 113.9985123,
+        "lat": 22.2678889,
+        "lon": 113.9982222,
         "radiusM": 30
       },
       "locationNote": [
@@ -1350,8 +1350,8 @@ globalThis.PassportContent = {
         "自选活动 · 仅限携带宠物入住酒店的客人。非宠物住客可直接跳过，选择其他活动。"
       ],
       "gps": {
-        "lat": 22.2688723,
-        "lon": 113.9984405,
+        "lat": 22.2678889,
+        "lon": 113.9982222,
         "radiusM": 50
       },
       "locationNote": [
@@ -1418,8 +1418,8 @@ globalThis.PassportContent = {
         "找找看！白色小围栏旁有蓝色「香草园」指示牌，附近还有一座红色装饰像。"
       ],
       "gps": {
-        "lat": 22.2686374,
-        "lon": 113.9973496,
+        "lat": 22.2684722,
+        "lon": 113.9975833,
         "radiusM": 30
       },
       "locationNote": [
@@ -1485,8 +1485,8 @@ globalThis.PassportContent = {
         "找找看！熊猫们正躲在花园的植物角落里。你能找到抱着红心的一只吗？"
       ],
       "gps": {
-        "lat": 22.2683387,
-        "lon": 113.9973784,
+        "lat": 22.2683056,
+        "lon": 113.9976111,
         "radiusM": 30
       },
       "locationNote": [
@@ -1553,8 +1553,8 @@ globalThis.PassportContent = {
         "酒店内有一面蓝色小砖格车站风格墙，旁边是黄色楼梯扶手。「银矿湾」站名就是线索；记得保持楼梯畅通。"
       ],
       "gps": {
-        "lat": 22.2681717,
-        "lon": 113.9971427,
+        "lat": 22.26825,
+        "lon": 113.998,
         "radiusM": 60
       },
       "locationNote": [
@@ -1622,8 +1622,8 @@ globalThis.PassportContent = {
         "找找写有蓝色「SILVERMINE」酒店字样的户外墙，前面就是红色鸟居，上方有蓝白圆形标志；请在绳栏外欣赏。"
       ],
       "gps": {
-        "lat": 22.267801,
-        "lon": 113.9981153,
+        "lat": 22.2681944,
+        "lon": 113.99825,
         "radiusM": 30
       },
       "locationNote": [

@@ -155,7 +155,7 @@
   try{const url=new URL(location.href);url.searchParams.delete('checkpoint');url.searchParams.delete('fresh');window.history.replaceState(null,'',url.href);}catch{}
   if('serviceWorker'in navigator&&location.protocol!=='file:'){
     navigator.serviceWorker.register('sw.js').then(async registration=>{
-      const name='silvermine-discovery-v16-'+encodeURIComponent(registration.scope);
+      const name='silvermine-discovery-v17-'+encodeURIComponent(registration.scope);
       if(await caches.has(name)){const cache=await caches.open(name);cached=Boolean(await cache.match(new URL('index.html',registration.scope)));renderConnection();}
       const worker=registration.installing||registration.waiting;if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='activated'){cached=true;renderConnection();}});
     }).catch(()=>{});
